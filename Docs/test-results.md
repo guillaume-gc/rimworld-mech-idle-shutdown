@@ -8,7 +8,7 @@ The results of the [manual tests](manual-tests.md) for the latest version of the
 | ❌ | Failed, followed by what went wrong. |
 | not run | Not tested. |
 
-## 0.1.0
+## 0.1.1
 
 Not tested yet.
 

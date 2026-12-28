@@ -8,7 +8,7 @@ The `Mechanoid` think tree (`Core/Defs/ThinkTreeDefs/Mechanoid.xml`) chooses wha
 
 A mech that is already charging keeps charging before anything else. In the "Work" mode, a mech then goes to its allowed area, then to a charger if its energy is low, then looks for work. Combat mechs then fight or patrol. A work mech without work gets nothing from this block: it reaches the idle node further down, which makes it wander.
 
-The mod adds its node at the end of the "Work" block, for work mechs only, so it runs only when there is no work.
+The mod adds its nodes at the end of the "Work" block, for work mechs only, so they run only when there is no work: first the one that charges, then the one that shuts down.
 
 ## Self-shutdown
 
@@ -21,6 +21,14 @@ The `SelfShutdown` job reserves a cell, walks to it, and lies down until somethi
 | Active | -10 |
 | Idle | -3 |
 | Shut down | +1, without any factor |
+
+## Charging
+
+The `MechCharge` job reserves a charger, walks to it, and charges until the upper limit of the mech's group. It adds 50 energy per day, and produces waste in proportion.
+
+- Each group has two limits, 5% and 100% by default. A mech goes to charge by itself below the lower one.
+- `JobGiver_GetEnergy_Charger.GetClosestCharger` finds the nearest charger that is powered, free, not full of waste, and made for the mech's weight class.
+- The node that keeps a charging mech on its charger only gives a job below the lower limit. Above it, the think tree goes on to look for work, so a charging job that expires lets the mech leave for work. The vanilla job never expires: it always goes on to the upper limit.
 
 ## Waking up
 

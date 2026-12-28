@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Mech Idle Shutdown</name>
+  <author>Guillaume GC</author>
+  <packageId>gc.mechidleshutdown</packageId>
+  <!-- The only source of the mod's version: the build stamps it on the assembly, and a release must be tagged v<modVersion>. -->
+  <modVersion>0.1.0</modVersion>
+  <url>https://github.com/guillaume-gc/rimworld-mech-idle-shutdown</url>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>Ludeon.RimWorld.Biotech</packageId>
+      <displayName>Biotech</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>Ludeon.RimWorld.Biotech</li>
+  </loadAfter>
+  <description>Work mechs shut down when they have nothing to do, instead of wandering, and wake up when there is work.
+
+Place a mech sleep spot to choose where they gather. Without one, they shut down where they are.</description>
+</ModMetaData>

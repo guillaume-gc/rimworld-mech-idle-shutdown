@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "Krafs.Rimworld.Ref": {
+        "type": "Direct",
+        "requested": "[1.7.5041, )",
+        "resolved": "1.7.5041",
+        "contentHash": "wrxraP0rUsCfY1Xcm1799Z+1RohkmoTFYYBizXbjjDREKTxC4LVOUwNkuAwZv9wnIaCjYyo2maaY6BQ0X2Cm2g=="
+      }
+    }
+  }
+}

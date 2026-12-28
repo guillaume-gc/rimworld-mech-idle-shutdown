@@ -1,0 +1,57 @@
+# Contributing
+
+## Requirements
+
+- RimWorld 1.7 with Biotech, to test the mod. Building does not need the game.
+- The .NET 10 SDK. On macOS with Homebrew: `brew install dotnet@10`.
+
+## Build
+
+```sh
+dotnet build MechIdleShutdown.slnx -c Release
+```
+
+The mod's assembly is written to `1.7/Assemblies/MechIdleShutdown.dll`, which is not committed.
+
+- Warnings fail the build: fix them rather than hiding them.
+- The game's assemblies come from the `Krafs.Rimworld.Ref` package, which holds signatures only, so no game file is needed or committed.
+- The version comes from `modVersion` in `About/About.xml`.
+- Package versions are pinned in `packages.lock.json`, and CI fails if it is out of date. After changing one on purpose, run `dotnet restore` and commit the lock file.
+
+## Testing in game
+
+Local mods go in the `Mods` folder of the game's install folder. On macOS with Steam, link the repository there, so each build is picked up on the next game start:
+
+```sh
+mods="$HOME/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app/Mods"
+mkdir -p "$mods"
+ln -s "$PWD" "$mods/MechIdleShutdown"
+```
+
+Remove any other copy of the mod from that folder first. Then run the tests of [Docs/manual-tests.md](Docs/manual-tests.md).
+
+There are no unit tests: all the code depends on the game.
+
+## Changelog
+
+[CHANGELOG.md](CHANGELOG.md) tells players what changes in each version, in simple words. Use one section per version, `## 1.2.3`, the newest first. It is also the version's release notes on GitHub.
+
+## Release
+
+GitHub Actions builds a release when a version tag is pushed.
+
+1. Run the manual tests.
+2. Check that `CHANGELOG.md` has a section for the new version.
+3. Set `modVersion` in `About/About.xml`, and commit it.
+4. Tag that commit with the same version, and push it with the branch:
+
+   ```sh
+   git tag -a v1.2.3 -m "v1.2.3"
+   git push --follow-tags
+   ```
+
+The workflow fails if the tag does not match `modVersion`, or if the changelog has no section for it. Versions 0.x are published as pre-releases.
+
+## Commits
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): message`, one intention per commit, no body.

@@ -2,7 +2,7 @@
 
 The [unit tests](../Source/MechIdleShutdown.Tests) only check the mod's XML files and texts. These tests check its behaviour: that it reaches the game's think tree, and that mechs behave as [game-internals.md](game-internals.md) says.
 
-Run them before a release, and after an update of RimWorld.
+Run them before a release, and after an update of RimWorld. Write the results in [test-results.md](test-results.md).
 
 ## Setup
 

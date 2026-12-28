@@ -46,7 +46,7 @@ The mech sleep spot chooses where idle mechs shut down. It is in the Biotech tab
 
 ## Use of AI
 
-This mod, including its icon, was written with an AI assistant. The tests to run in game are listed in [Docs/manual-tests.md](Docs/manual-tests.md), and have not been run yet.
+This mod, including its icon, was written with an AI assistant. Its [tests in game](Docs/test-results.md) have not been run yet.
 
 ## License
 

@@ -1,0 +1,13 @@
+# Build output
+bin/
+obj/
+1.7/Assemblies/
+
+# IDE settings
+.idea/
+
+# Per-user IDE files
+*.user
+
+# macOS files
+.DS_Store

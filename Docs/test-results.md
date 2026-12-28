@@ -26,3 +26,6 @@ Not tested yet.
 | 10. Combat mech | not run |
 | 11. Escort mode | not run |
 | 12. Loading a save | not run |
+| 13. Idle mech charges | not run |
+| 14. Idle mech done charging | not run |
+| 15. Idle charging turned off | not run |

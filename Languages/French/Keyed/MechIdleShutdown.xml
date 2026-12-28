@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechIdleShutdown.SettingsCategory>Mech Idle Shutdown</MechIdleShutdown.SettingsCategory>
+  <MechIdleShutdown.TestTools>Outils de test (mode développement)</MechIdleShutdown.TestTools>
+  <MechIdleShutdown.TestTools.Open>Ouvrir les outils de test</MechIdleShutdown.TestTools.Open>
+  <MechIdleShutdown.TestTools.Open.Tooltip>Ouvre une fenêtre qui prépare des situations pour tester le mod.\n\nCe bouton n'est affiché que si le mode développement est activé.</MechIdleShutdown.TestTools.Open.Tooltip>
+  <MechIdleShutdown.TestTools.NeedGame>Chargez une partie pour utiliser les outils de test.</MechIdleShutdown.TestTools.NeedGame>
+  <MechIdleShutdown.TestTools.Warning>Les outils de test modifient la partie en cours : ils ajoutent un mécaniste, des mécanoïdes et des bâtiments sur un terrain libre près de la colonie, et y retirent les plantes. « Tout retirer » ne fait pas revenir les plantes.\n\nSauvegardez d'abord votre partie, ou utilisez une colonie de test.\n\nOuvrir les outils de test ?</MechIdleShutdown.TestTools.Warning>
+  <MechIdleShutdown.TestTools.Description>Chaque test se lance avec un seul bouton, sur son propre terrain et avec ses propres mécanoïdes : comparez son résultat avec le résultat attendu affiché plus bas, puis lancez le suivant.</MechIdleShutdown.TestTools.Description>
+  <MechIdleShutdown.TestTools.Reset>Tout retirer</MechIdleShutdown.TestTools.Reset>
+  <MechIdleShutdown.TestTools.GiveWork>Donner du travail</MechIdleShutdown.TestTools.GiveWork>
+  <MechIdleShutdown.TestTools.GiveWork.Tooltip>Ajoute du sang à nettoyer près des mécanoïdes du test. Ils peuvent le nettoyer après 10 secondes à vitesse normale.</MechIdleShutdown.TestTools.GiveWork.Tooltip>
+  <MechIdleShutdown.TestTools.NoRoom>Aucun terrain libre sur cette carte : les tests ont besoin de 13 cases sur 13 sans bâtiment, objet, zone, toit ni eau, hors de la zone de résidence.</MechIdleShutdown.TestTools.NoRoom>
+  <MechIdleShutdown.TestTools.TooManyAreas>Les tests ont besoin de leur propre zone autorisée, et cette carte en a déjà le nombre maximal : supprimez-en une d'abord.</MechIdleShutdown.TestTools.TooManyAreas>
+  <MechIdleShutdown.TestTools.NoTest>Il n'y a aucun mécanoïde de test sur cette carte : lancez d'abord un test.</MechIdleShutdown.TestTools.NoTest>
+
+  <MechIdleShutdown.Test.NoSpot>1. Sans emplacement de veille</MechIdleShutdown.Test.NoSpot>
+  <MechIdleShutdown.Test.NoSpot.Expected>Le mécanoïde s'éteint là où il est, ou tout près. Il ne se relève pas pendant l'heure de jeu qui suit.</MechIdleShutdown.Test.NoSpot.Expected>
+  <MechIdleShutdown.Test.WakesUp>2. Se réveille pour travailler</MechIdleShutdown.Test.WakesUp>
+  <MechIdleShutdown.Test.WakesUp.Expected>Le mécanoïde s'éteint. Du sang apparaît ensuite au sol : environ 10 à 15 secondes plus tard à vitesse normale, le mécanoïde se relève et le nettoie, puis s'éteint à nouveau.</MechIdleShutdown.Test.WakesUp.Expected>
+  <MechIdleShutdown.Test.Spot>3. Va à l'emplacement de veille</MechIdleShutdown.Test.Spot>
+  <MechIdleShutdown.Test.Spot.Expected>Le mécanoïde marche jusqu'à l'emplacement de veille et s'éteint dessus.</MechIdleShutdown.Test.Spot.Expected>
+  <MechIdleShutdown.Test.Room>4. Plusieurs mécanoïdes dans une pièce</MechIdleShutdown.Test.Room>
+  <MechIdleShutdown.Test.Room.Expected>Les six mécanoïdes entrent dans la pièce et s'éteignent à l'intérieur, chacun sur sa case. Aucun ne s'éteint dans l'embrasure de la porte ni derrière les murs.</MechIdleShutdown.Test.Room.Expected>
+  <MechIdleShutdown.Test.Workbench>5. Établi laissé accessible</MechIdleShutdown.Test.Workbench>
+  <MechIdleShutdown.Test.Workbench.Expected>L'emplacement de veille est là où l'on se tient pour utiliser l'emplacement d'artisanat : le mécanoïde s'éteint à côté, pas dessus.</MechIdleShutdown.Test.Workbench.Expected>
+  <MechIdleShutdown.Test.SpotNotAllowed>6. Emplacement hors de la zone autorisée</MechIdleShutdown.Test.SpotNotAllowed>
+  <MechIdleShutdown.Test.SpotNotAllowed.Expected>L'emplacement de veille est hors de la zone autorisée du mécanoïde : il n'y va pas et s'éteint là où il est.</MechIdleShutdown.Test.SpotNotAllowed.Expected>
+  <MechIdleShutdown.Test.SpotRemoved>7. Emplacement retiré</MechIdleShutdown.Test.SpotRemoved>
+  <MechIdleShutdown.Test.SpotRemoved.Expected>Le mécanoïde s'éteint sur l'emplacement de veille, qui disparaît ensuite tandis que du sang apparaît au sol. Le mécanoïde se relève, le nettoie, puis s'éteint près de la dernière tache.</MechIdleShutdown.Test.SpotRemoved.Expected>
+  <MechIdleShutdown.Test.SpotPlacedLater>8. Emplacement ajouté plus tard</MechIdleShutdown.Test.SpotPlacedLater>
+  <MechIdleShutdown.Test.SpotPlacedLater.Expected>Le mécanoïde s'éteint, puis un emplacement de veille apparaît : le mécanoïde ne bouge pas. Appuyez sur « Donner du travail » : il se relève, nettoie, puis va à l'emplacement de veille.</MechIdleShutdown.Test.SpotPlacedLater.Expected>
+  <MechIdleShutdown.Test.LowEnergy>9. Énergie faible</MechIdleShutdown.Test.LowEnergy>
+  <MechIdleShutdown.Test.LowEnergy.Expected>Le mécanoïde apparaît après une seconde, avec peu d'énergie : il va au chargeur, pas à l'emplacement de veille.</MechIdleShutdown.Test.LowEnergy.Expected>
+  <MechIdleShutdown.Test.CombatMech>10. Mécanoïde de combat</MechIdleShutdown.Test.CombatMech>
+  <MechIdleShutdown.Test.CombatMech.Expected>Le militor patrouille, comme dans le jeu de base. Il ne s'éteint jamais.</MechIdleShutdown.Test.CombatMech.Expected>
+  <MechIdleShutdown.Test.Escort>11. Mode escorte</MechIdleShutdown.Test.Escort>
+  <MechIdleShutdown.Test.Escort.Expected>Le mécanoïde rejoint son mécaniste et reste près de lui, comme dans le jeu de base. Il ne s'éteint jamais.</MechIdleShutdown.Test.Escort.Expected>
+  <MechIdleShutdown.Test.Loading>12. Chargement d'une sauvegarde</MechIdleShutdown.Test.Loading>
+  <MechIdleShutdown.Test.Loading.Expected>Le jeu se met en pause une fois le mécanoïde éteint : sauvegardez, chargez cette sauvegarde, puis reprenez le jeu. Le mécanoïde est toujours éteint. Rouvrez les outils de test et appuyez sur « Donner du travail » : il se relève et nettoie.</MechIdleShutdown.Test.Loading.Expected>
+  <MechIdleShutdown.Test.Loading.Save>Sauvegardez maintenant, puis chargez cette sauvegarde.</MechIdleShutdown.Test.Loading.Save>
+</LanguageData>

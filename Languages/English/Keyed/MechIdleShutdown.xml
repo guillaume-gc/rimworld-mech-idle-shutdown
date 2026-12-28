@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MechIdleShutdown.SettingsCategory>Mech Idle Shutdown</MechIdleShutdown.SettingsCategory>
+  <MechIdleShutdown.TestTools>Test tools (development mode)</MechIdleShutdown.TestTools>
+  <MechIdleShutdown.TestTools.Open>Open the test tools</MechIdleShutdown.TestTools.Open>
+  <MechIdleShutdown.TestTools.Open.Tooltip>Opens a window that sets up situations to test the mod.\n\nThis button is only shown when development mode is on.</MechIdleShutdown.TestTools.Open.Tooltip>
+  <MechIdleShutdown.TestTools.NeedGame>Load a game to use the test tools.</MechIdleShutdown.TestTools.NeedGame>
+  <MechIdleShutdown.TestTools.Warning>The test tools change the current game: they add a mechanitor, mechs and buildings on free ground near the colony, and remove the plants there. "Remove everything" does not bring the plants back.\n\nSave your game first, or use a test colony.\n\nOpen the test tools?</MechIdleShutdown.TestTools.Warning>
+  <MechIdleShutdown.TestTools.Description>Each test runs with one button, on its own ground with its own mechs: compare its result with the expected one shown below, then start the next one.</MechIdleShutdown.TestTools.Description>
+  <MechIdleShutdown.TestTools.Reset>Remove everything</MechIdleShutdown.TestTools.Reset>
+  <MechIdleShutdown.TestTools.GiveWork>Give work</MechIdleShutdown.TestTools.GiveWork>
+  <MechIdleShutdown.TestTools.GiveWork.Tooltip>Adds blood to clean near the mechs of the test. They can clean it after 10 seconds at normal speed.</MechIdleShutdown.TestTools.GiveWork.Tooltip>
+  <MechIdleShutdown.TestTools.NoRoom>No free ground was found on this map: the tests need 13 by 13 tiles without buildings, items, zones, roof or water, outside the home area.</MechIdleShutdown.TestTools.NoRoom>
+  <MechIdleShutdown.TestTools.TooManyAreas>The tests need an allowed area of their own, and this map already has the maximum number: delete one first.</MechIdleShutdown.TestTools.TooManyAreas>
+  <MechIdleShutdown.TestTools.NoTest>There is no test mech on this map: start a test first.</MechIdleShutdown.TestTools.NoTest>
+
+  <MechIdleShutdown.Test.NoSpot>1. No sleep spot</MechIdleShutdown.Test.NoSpot>
+  <MechIdleShutdown.Test.NoSpot.Expected>The mech shuts down where it is, or very close. It does not get up during the next in-game hour.</MechIdleShutdown.Test.NoSpot.Expected>
+  <MechIdleShutdown.Test.WakesUp>2. Wakes up for work</MechIdleShutdown.Test.WakesUp>
+  <MechIdleShutdown.Test.WakesUp.Expected>The mech shuts down. Blood then appears on the ground: about 10 to 15 seconds later at normal speed, the mech gets up and cleans it, then shuts down again.</MechIdleShutdown.Test.WakesUp.Expected>
+  <MechIdleShutdown.Test.Spot>3. Goes to the sleep spot</MechIdleShutdown.Test.Spot>
+  <MechIdleShutdown.Test.Spot.Expected>The mech walks to the sleep spot, and shuts down on it.</MechIdleShutdown.Test.Spot.Expected>
+  <MechIdleShutdown.Test.Room>4. Several mechs in a room</MechIdleShutdown.Test.Room>
+  <MechIdleShutdown.Test.Room.Expected>The six mechs enter the room and shut down inside, each on its own tile. None of them shuts down in the doorway or behind the walls.</MechIdleShutdown.Test.Room.Expected>
+  <MechIdleShutdown.Test.Workbench>5. Workbench kept usable</MechIdleShutdown.Test.Workbench>
+  <MechIdleShutdown.Test.Workbench.Expected>The sleep spot is where someone stands to use the crafting spot: the mech shuts down next to it, not on it.</MechIdleShutdown.Test.Workbench.Expected>
+  <MechIdleShutdown.Test.SpotNotAllowed>6. Spot outside the allowed area</MechIdleShutdown.Test.SpotNotAllowed>
+  <MechIdleShutdown.Test.SpotNotAllowed.Expected>The sleep spot is outside the mech's allowed area: the mech does not go there, and shuts down where it is.</MechIdleShutdown.Test.SpotNotAllowed.Expected>
+  <MechIdleShutdown.Test.SpotRemoved>7. Spot removed</MechIdleShutdown.Test.SpotRemoved>
+  <MechIdleShutdown.Test.SpotRemoved.Expected>The mech shuts down on the sleep spot, which then disappears while blood appears on the ground. The mech gets up, cleans it, then shuts down near the last stain.</MechIdleShutdown.Test.SpotRemoved.Expected>
+  <MechIdleShutdown.Test.SpotPlacedLater>8. Spot placed later</MechIdleShutdown.Test.SpotPlacedLater>
+  <MechIdleShutdown.Test.SpotPlacedLater.Expected>The mech shuts down, then a sleep spot appears: the mech does not move. Press "Give work": it gets up, cleans, then goes to the sleep spot.</MechIdleShutdown.Test.SpotPlacedLater.Expected>
+  <MechIdleShutdown.Test.LowEnergy>9. Low energy</MechIdleShutdown.Test.LowEnergy>
+  <MechIdleShutdown.Test.LowEnergy.Expected>The mech appears after a second, with little energy: it goes to the charger, not to the sleep spot.</MechIdleShutdown.Test.LowEnergy.Expected>
+  <MechIdleShutdown.Test.CombatMech>10. Combat mech</MechIdleShutdown.Test.CombatMech>
+  <MechIdleShutdown.Test.CombatMech.Expected>The militor patrols, as in the vanilla game. It never shuts down.</MechIdleShutdown.Test.CombatMech.Expected>
+  <MechIdleShutdown.Test.Escort>11. Escort mode</MechIdleShutdown.Test.Escort>
+  <MechIdleShutdown.Test.Escort.Expected>The mech goes to its mechanitor and stays close, as in the vanilla game. It never shuts down.</MechIdleShutdown.Test.Escort.Expected>
+  <MechIdleShutdown.Test.Loading>12. Loading a save</MechIdleShutdown.Test.Loading>
+  <MechIdleShutdown.Test.Loading.Expected>The game pauses once the mech is shut down: save, load that save, then unpause. The mech is still shut down. Open the test tools again and press "Give work": it gets up and cleans.</MechIdleShutdown.Test.Loading.Expected>
+  <MechIdleShutdown.Test.Loading.Save>Save now, then load that save.</MechIdleShutdown.Test.Loading.Save>
+</LanguageData>

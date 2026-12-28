@@ -16,7 +16,15 @@ The mod's assembly is written to `1.7/Assemblies/MechIdleShutdown.dll`, which is
 - Warnings fail the build: fix them rather than hiding them.
 - The game's assemblies come from the `Krafs.Rimworld.Ref` package, which holds signatures only, so no game file is needed or committed.
 - The version comes from `modVersion` in `About/About.xml`.
-- Package versions are pinned in `packages.lock.json`, and CI fails if it is out of date. After changing one on purpose, run `dotnet restore` and commit the lock file.
+- Package versions are pinned in each project's `packages.lock.json`, and CI fails if it is out of date. After changing one on purpose, run `dotnet restore` and commit the lock file.
+
+## Unit tests
+
+```sh
+dotnet test --solution MechIdleShutdown.slnx
+```
+
+They check what builds without any error but fails in game: the target of the patch, the names that the XML files and the code share, the textures and the translations. The behaviour depends on the game, so it is tested in game.
 
 ## Testing in game
 
@@ -28,9 +36,9 @@ mkdir -p "$mods"
 ln -s "$PWD" "$mods/MechIdleShutdown"
 ```
 
-Remove any other copy of the mod from that folder first. Then run the tests of [Docs/manual-tests.md](Docs/manual-tests.md).
+Remove any other copy of the mod from that folder first.
 
-There are no unit tests: all the code depends on the game.
+In development mode, Options > Mod options > Mech Idle Shutdown has an "Open the test tools" button. It only works in a game with a map. The window has a button for each test of [Docs/manual-tests.md](Docs/manual-tests.md), which sets up its situation and shows the expected result.
 
 ## Changelog
 

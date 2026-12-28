@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Last step of the "Work" mode: only reached when there is no work to do. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/ThinkTreeDef[defName="Mechanoid"]//li[@Class="ThinkNode_ConditionalWorkMode"][workMode="Work"]/subNodes</xpath>
+    <value>
+      <li Class="ThinkNode_ConditionalWorkMech">
+        <subNodes>
+          <li Class="MechIdleShutdown.JobGiver_IdleShutdown" />
+        </subNodes>
+      </li>
+    </value>
+  </Operation>
+</Patch>

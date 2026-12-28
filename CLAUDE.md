@@ -13,12 +13,13 @@ Mech Idle Shutdown is a RimWorld mod that shuts work mechs down when they have n
 - Know how often the code runs: every idle mech looks for work, then runs the job giver, each time its job expires. Check the cheapest conditions first, and return as soon as the answer is known.
 - Prefer an XML patch to a Harmony patch, to stay compatible with other mods and with game updates.
 - When something is missing, fall back to the vanilla behaviour. Do not hide errors with an empty or catch-all `catch`.
-- Check changes in game with `Docs/manual-tests.md`, including the cases that the mod must leave unchanged.
+- Check changes in game with `Docs/manual-tests.md`, including the cases that the mod must leave unchanged. A new manual test also gets its button in the test tools (`DevTools/`).
+- Keep unit tests to the XML files and the texts. Do not split the code only to test it without the game.
 
 ## Conventions
 
 - Code, comments, docs and commits are in English.
-- The English texts are in `Defs/`, and the French ones in `Languages/French/`. Change both in the same commit.
+- The English texts of defs are in `Defs/`, and the others in `Languages/English/`. The French ones are in `Languages/French/`. Change both languages in the same commit.
 - Keep `README.md` to what players need to know.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): message`, one intention per commit, no body.
 - Versions follow [Semantic Versioning](https://semver.org/). While the version is 0.x, a breaking change only raises the minor version.

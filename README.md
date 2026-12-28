@@ -12,10 +12,6 @@ It changes the vanilla "Work" mode only. Work modes added by other mods keep the
 
 ## Installation
 
-No release is published yet: for now, build the mod as explained in [CONTRIBUTING.md](CONTRIBUTING.md).
-
-Once there is one:
-
 1. Download the zip from the [releases](https://github.com/guillaume-gc/rimworld-mech-idle-shutdown/releases), and unzip it.
 2. Copy the `MechIdleShutdown` folder into the game's `Mods` folder. To update the mod, delete the old folder first.
 3. Enable Mech Idle Shutdown in the mod list, after Biotech.

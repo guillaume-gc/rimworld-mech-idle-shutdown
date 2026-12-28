@@ -6,6 +6,7 @@
     <value>
       <li Class="ThinkNode_ConditionalWorkMech">
         <subNodes>
+          <li Class="MechIdleShutdown.JobGiver_IdleCharge" />
           <li Class="MechIdleShutdown.JobGiver_IdleShutdown" />
         </subNodes>
       </li>

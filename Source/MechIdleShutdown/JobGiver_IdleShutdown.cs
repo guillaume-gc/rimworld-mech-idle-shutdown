@@ -8,8 +8,8 @@ namespace MechIdleShutdown;
 // to the mechs' think tree.
 public class JobGiver_IdleShutdown : ThinkNode_JobGiver
 {
-    // How often a sleeping mech looks for work (60 ticks = 1 second at normal speed).
-    private const int RecheckTicks = 250;
+    // How often a mech that is shut down, or charging while idle, looks for work (60 ticks = 1 second at normal speed).
+    internal const int RecheckTicks = 250;
 
     private const float SpotRadius = 8.9f;
 

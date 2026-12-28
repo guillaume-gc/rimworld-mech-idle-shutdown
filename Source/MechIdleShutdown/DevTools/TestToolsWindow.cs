@@ -19,7 +19,7 @@ public class TestToolsWindow : Window
     // a game that is no longer played can be freed from memory.
     private static readonly System.WeakReference<Game> WarnedGame = new(null);
 
-    public override Vector2 InitialSize => new(640f, 520f);
+    public override Vector2 InitialSize => new(640f, 580f);
 
     // Null outside a game with a map.
     private static Map CurrentMap => Current.ProgramState == ProgramState.Playing ? Find.CurrentMap : null;
@@ -76,6 +76,7 @@ public class TestToolsWindow : Window
         {
             currentTest = null;
             ShutdownTests.Cancel();
+            MechIdleShutdownSettings.EndTest();
             TestSite.Remove(map);
         }
 
@@ -115,13 +116,14 @@ public class TestToolsWindow : Window
         }
     }
 
-    // What the running test still had to do is forgotten. What it added stays on the map until the next test or a reset.
-    // Not called when a save is loaded, which removes every window at once.
+    // What the running test still had to do is forgotten, and the player's setting applies again. What it added stays on
+    // the map until the next test or a reset. Not called when a save is loaded, which removes every window at once.
     public override void PostClose()
     {
         base.PostClose();
         currentTest = null;
         ShutdownTests.Cancel();
+        MechIdleShutdownSettings.EndTest();
     }
 
     // Closes the menus, so that the map is visible, and opens the window. The settings window is opened from the

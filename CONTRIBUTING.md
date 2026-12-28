@@ -38,7 +38,7 @@ ln -s "$PWD" "$mods/MechIdleShutdown"
 
 Remove any other copy of the mod from that folder first. If a `MechIdleShutdown` folder is already there, `ln` creates the link inside it, and the game keeps loading the old copy.
 
-In development mode, Options > Mod options > Mech Idle Shutdown has an "Open the test tools" button. It only works in a game with a map. The window has a button for each test of [Docs/manual-tests.md](Docs/manual-tests.md), which sets up its situation and shows the expected result. The tests change the current game: use a test colony.
+In development mode, the mod's settings (Options > Mod options > Mech Idle Shutdown) have an "Open the test tools" button. It only works in a game with a map. The window has a button for each test of [Docs/manual-tests.md](Docs/manual-tests.md), which sets up its situation and shows the expected result. The tests change the current game: use a test colony.
 
 ## Reading the game's code
 

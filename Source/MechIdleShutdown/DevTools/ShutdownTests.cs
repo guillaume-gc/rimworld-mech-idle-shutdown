@@ -15,6 +15,9 @@ public sealed class ShutdownTest(string labelKey, string expectedKey, Action<Tes
 
     public Action<TestSite> SetUp => setUp;
 
+    // The setting during the test, instead of the player's.
+    public bool ChargeWhenIdle { get; init; }
+
     // What the test does by itself once it is running, if anything: Next runs once, as soon as NextIsDue returns true for
     // the number of ticks since the start.
     public Func<TestSite, Map, int, bool> NextIsDue { get; init; }
@@ -108,14 +111,10 @@ public static class ShutdownTests
 
         // The mech comes once the charger has power: before that, it would shut down first.
         new("MechIdleShutdown.Test.LowEnergy", "MechIdleShutdown.Test.LowEnergy.Expected",
-            site =>
-            {
-                site.SpawnPoweredCharger(0, 2);
-                site.SpawnSpot(-4, 4);
-            })
+            SetUpChargerAndSpot)
         {
-            NextIsDue = (_, _, ticks) => ticks >= TicksBeforePower,
-            Next = (site, _) => site.MakeLowOnEnergy(site.SpawnWorkMech(0, -4)),
+            NextIsDue = OncePowered,
+            Next = (site, _) => site.SetEnergy(site.SpawnWorkMech(0, -4), 0.3f, 0.5f, 1f),
         },
 
         new("MechIdleShutdown.Test.CombatMech", "MechIdleShutdown.Test.CombatMech.Expected",
@@ -148,6 +147,28 @@ public static class ShutdownTests
                 Messages.Message("MechIdleShutdown.Test.Loading.Save".Translate(), MessageTypeDefOf.CautionInput, historical: false);
             },
         },
+
+        // In the next three, the mech comes once the charger has power, as for low energy, but has enough energy to work.
+        new("MechIdleShutdown.Test.IdleCharge", "MechIdleShutdown.Test.IdleCharge.Expected", SetUpChargerAndSpot)
+        {
+            ChargeWhenIdle = true,
+            NextIsDue = OncePowered,
+            Next = (site, _) => site.SetEnergy(site.SpawnWorkMech(0, -4), 0.5f, 0.05f, 1f),
+        },
+
+        // A little more than the missing energy at which an idle mech starts charging, so that it is soon done.
+        new("MechIdleShutdown.Test.IdleChargeEnds", "MechIdleShutdown.Test.IdleChargeEnds.Expected", SetUpChargerAndSpot)
+        {
+            ChargeWhenIdle = true,
+            NextIsDue = OncePowered,
+            Next = (site, _) => site.SetEnergy(site.SpawnWorkMech(0, -4), 0.44f, 0.05f, 0.5f),
+        },
+
+        new("MechIdleShutdown.Test.IdleChargeOff", "MechIdleShutdown.Test.IdleChargeOff.Expected", SetUpChargerAndSpot)
+        {
+            NextIsDue = OncePowered,
+            Next = (site, _) => site.SetEnergy(site.SpawnWorkMech(0, -4), 0.5f, 0.05f, 1f),
+        },
     ];
 
     private static ShutdownTest pendingTest;
@@ -165,6 +186,7 @@ public static class ShutdownTests
             return false;
         }
 
+        MechIdleShutdownSettings.UseForTest(test.ChargeWhenIdle);
         test.SetUp(site);
         if (test.Next != null)
         {
@@ -209,6 +231,14 @@ public static class ShutdownTests
         Cancel();
         test.Next(site, map);
     }
+
+    private static void SetUpChargerAndSpot(TestSite site)
+    {
+        site.SpawnPoweredCharger(0, 2);
+        site.SpawnSpot(-4, 4);
+    }
+
+    private static bool OncePowered(TestSite site, Map map, int ticks) => ticks >= TicksBeforePower;
 
     private static bool OnceShutDown(TestSite site, Map map, int ticks) =>
         ticks >= TicksBeforeNext && TestSite.MechsAreShutDown(map);

@@ -20,5 +20,7 @@
   </loadAfter>
   <description>Work mechs shut down when they have nothing to do, instead of wandering, and wake up when there is work.
 
-Place a mech sleep spot to choose where they gather. Without one, they shut down where they are.</description>
+Place a mech sleep spot to choose where they gather. Without one, they shut down where they are.
+
+An option, off by default, makes them charge first while they wait for work.</description>
 </ModMetaData>

@@ -217,11 +217,12 @@ public sealed class TestSite
         }
     }
 
-    // Sets the energy of the mech below the level at which its group goes to charge.
-    public void MakeLowOnEnergy(Pawn mech)
+    // Sets the energy of the mech, and the limits of its group: it goes to charge below the first one, up to the second.
+    // All are shares of the maximum energy.
+    public void SetEnergy(Pawn mech, float energy, float minLimit, float maxLimit)
     {
-        mechanitor.mechanitor.GetControlGroup(mech).mechRechargeThresholds = new FloatRange(0.5f, 1f);
-        mech.needs.energy.CurLevelPercentage = 0.3f;
+        mechanitor.mechanitor.GetControlGroup(mech).mechRechargeThresholds = new FloatRange(minLimit, maxLimit);
+        mech.needs.energy.CurLevelPercentage = energy;
     }
 
     private Pawn SpawnMech(string kindName, int x, int z)

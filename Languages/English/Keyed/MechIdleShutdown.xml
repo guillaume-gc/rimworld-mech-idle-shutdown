@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MechIdleShutdown.SettingsCategory>Mech Idle Shutdown</MechIdleShutdown.SettingsCategory>
+  <MechIdleShutdown.ChargeWhenIdle>Charge idle mechs</MechIdleShutdown.ChargeWhenIdle>
+  <MechIdleShutdown.ChargeWhenIdle.Tooltip>Work mechs with nothing to do go to a free charger, instead of shutting down right away. They leave it when there is work, and shut down once they are charged.\n\nCharging uses power and produces wastepacks.</MechIdleShutdown.ChargeWhenIdle.Tooltip>
+
   <MechIdleShutdown.TestTools>Test tools (development mode)</MechIdleShutdown.TestTools>
   <MechIdleShutdown.TestTools.Open>Open the test tools</MechIdleShutdown.TestTools.Open>
   <MechIdleShutdown.TestTools.Open.Tooltip>Opens a window that sets up situations to test the mod.\n\nThis button is only shown when development mode is on.</MechIdleShutdown.TestTools.Open.Tooltip>
@@ -39,4 +42,10 @@
   <MechIdleShutdown.Test.Loading>12. Loading a save</MechIdleShutdown.Test.Loading>
   <MechIdleShutdown.Test.Loading.Expected>The game pauses once the mech is shut down: save, load that save, then unpause. The mech is still shut down. Open the test tools again and press "Give work": it gets up and cleans.</MechIdleShutdown.Test.Loading.Expected>
   <MechIdleShutdown.Test.Loading.Save>Save now, then load that save.</MechIdleShutdown.Test.Loading.Save>
+  <MechIdleShutdown.Test.IdleCharge>13. Idle mech charges</MechIdleShutdown.Test.IdleCharge>
+  <MechIdleShutdown.Test.IdleCharge.Expected>The mech has half of its energy: it goes to the charger, not to the sleep spot. Press "Give work": about 10 to 15 seconds later at normal speed, it leaves the charger and cleans, then goes back to the charger.</MechIdleShutdown.Test.IdleCharge.Expected>
+  <MechIdleShutdown.Test.IdleChargeEnds>14. Idle mech done charging</MechIdleShutdown.Test.IdleChargeEnds>
+  <MechIdleShutdown.Test.IdleChargeEnds.Expected>The mech charges up to the limit of its group, 50%, in about 2 minutes at normal speed. It then leaves the charger, shuts down on the sleep spot, and does not go back.</MechIdleShutdown.Test.IdleChargeEnds.Expected>
+  <MechIdleShutdown.Test.IdleChargeOff>15. Idle charging turned off</MechIdleShutdown.Test.IdleChargeOff>
+  <MechIdleShutdown.Test.IdleChargeOff.Expected>The mech has half of its energy, but the setting is off: it goes to the sleep spot, not to the charger, and shuts down.</MechIdleShutdown.Test.IdleChargeOff.Expected>
 </LanguageData>

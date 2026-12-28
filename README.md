@@ -37,6 +37,18 @@ The mech sleep spot chooses where idle mechs shut down. It is in the Biotech tab
 - They leave free the tiles where someone has to stand to use a workbench.
 - Without a spot, or without any room left around it, they shut down where they are, or on the nearest suitable tile.
 
+### Charging idle mechs
+
+This option is off by default. It is in Options > Mod options > Mech Idle Shutdown.
+
+When it is on, a work mech that finds no work goes to the nearest free charger, instead of shutting down right away:
+
+- It leaves the charger when there is work, even if it is not fully charged.
+- Once it reaches the upper charging limit of its group, it leaves the charger and shuts down as described above.
+- It only goes to charge when its energy is at least 5% below that limit. Otherwise, or when no charger is free, it shuts down. It goes to a charger later if one becomes free.
+
+Charging uses power and produces wastepacks, as in the vanilla game. An idle mech that is charging also keeps its charger from a mech with low energy: build enough chargers.
+
 ### Special cases
 
 - **Combat mechs**: patrol, as in the vanilla game.

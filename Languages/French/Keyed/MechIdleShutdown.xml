@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MechIdleShutdown.SettingsCategory>Mech Idle Shutdown</MechIdleShutdown.SettingsCategory>
+  <MechIdleShutdown.ChargeWhenIdle>Recharger les mécanoïdes sans travail</MechIdleShutdown.ChargeWhenIdle>
+  <MechIdleShutdown.ChargeWhenIdle.Tooltip>Les mécanoïdes de travail qui n'ont rien à faire vont à un chargeur libre, au lieu de s'éteindre tout de suite. Ils le quittent dès qu'il y a du travail, et s'éteignent une fois rechargés.\n\nLa recharge consomme de l'électricité et produit des déchets toxiques.</MechIdleShutdown.ChargeWhenIdle.Tooltip>
+
   <MechIdleShutdown.TestTools>Outils de test (mode développement)</MechIdleShutdown.TestTools>
   <MechIdleShutdown.TestTools.Open>Ouvrir les outils de test</MechIdleShutdown.TestTools.Open>
   <MechIdleShutdown.TestTools.Open.Tooltip>Ouvre une fenêtre qui prépare des situations pour tester le mod.\n\nCe bouton n'est affiché que si le mode développement est activé.</MechIdleShutdown.TestTools.Open.Tooltip>
@@ -39,4 +42,10 @@
   <MechIdleShutdown.Test.Loading>12. Chargement d'une sauvegarde</MechIdleShutdown.Test.Loading>
   <MechIdleShutdown.Test.Loading.Expected>Le jeu se met en pause une fois le mécanoïde éteint : sauvegardez, chargez cette sauvegarde, puis reprenez le jeu. Le mécanoïde est toujours éteint. Rouvrez les outils de test et appuyez sur « Donner du travail » : il se relève et nettoie.</MechIdleShutdown.Test.Loading.Expected>
   <MechIdleShutdown.Test.Loading.Save>Sauvegardez maintenant, puis chargez cette sauvegarde.</MechIdleShutdown.Test.Loading.Save>
+  <MechIdleShutdown.Test.IdleCharge>13. Recharge sans travail</MechIdleShutdown.Test.IdleCharge>
+  <MechIdleShutdown.Test.IdleCharge.Expected>Le mécanoïde a la moitié de son énergie : il va au chargeur, pas à l'emplacement de veille. Appuyez sur « Donner du travail » : environ 10 à 15 secondes plus tard à vitesse normale, il quitte le chargeur et nettoie, puis retourne au chargeur.</MechIdleShutdown.Test.IdleCharge.Expected>
+  <MechIdleShutdown.Test.IdleChargeEnds>14. Fin de la recharge sans travail</MechIdleShutdown.Test.IdleChargeEnds>
+  <MechIdleShutdown.Test.IdleChargeEnds.Expected>Le mécanoïde se recharge jusqu'à la limite de son groupe, 50 %, en 2 minutes environ à vitesse normale. Il quitte ensuite le chargeur, s'éteint sur l'emplacement de veille et ne retourne pas au chargeur.</MechIdleShutdown.Test.IdleChargeEnds.Expected>
+  <MechIdleShutdown.Test.IdleChargeOff>15. Recharge sans travail désactivée</MechIdleShutdown.Test.IdleChargeOff>
+  <MechIdleShutdown.Test.IdleChargeOff.Expected>Le mécanoïde a la moitié de son énergie, mais l'option est désactivée : il va à l'emplacement de veille, pas au chargeur, et s'éteint.</MechIdleShutdown.Test.IdleChargeOff.Expected>
 </LanguageData>

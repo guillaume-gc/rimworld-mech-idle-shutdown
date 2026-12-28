@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- An option, off by default, sends idle mechs to a free charger before they shut down. They leave it when there is work.
+
 ## 0.1.0
 
 First version, for testing.

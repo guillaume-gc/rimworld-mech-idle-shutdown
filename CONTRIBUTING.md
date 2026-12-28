@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- RimWorld 1.7 with Biotech, to test the mod. Building does not need the game.
+- RimWorld 1.7 with Biotech, to test the mod and to read the game's code. Building does not need the game.
 - The .NET 10 SDK. On macOS with Homebrew: `brew install dotnet@10`.
 
 ## Build
@@ -36,20 +36,39 @@ mkdir -p "$mods"
 ln -s "$PWD" "$mods/MechIdleShutdown"
 ```
 
-Remove any other copy of the mod from that folder first.
+Remove any other copy of the mod from that folder first. If a `MechIdleShutdown` folder is already there, `ln` creates the link inside it, and the game keeps loading the old copy.
 
-In development mode, Options > Mod options > Mech Idle Shutdown has an "Open the test tools" button. It only works in a game with a map. The window has a button for each test of [Docs/manual-tests.md](Docs/manual-tests.md), which sets up its situation and shows the expected result.
+In development mode, Options > Mod options > Mech Idle Shutdown has an "Open the test tools" button. It only works in a game with a map. The window has a button for each test of [Docs/manual-tests.md](Docs/manual-tests.md), which sets up its situation and shows the expected result. The tests change the current game: use a test colony.
+
+## Reading the game's code
+
+The game's code is needed to check what the patch and the job giver rely on. Decompile only the types you need, outside the repository, and never commit the result.
+
+1. Install the decompiler: `dotnet tool install -g ilspycmd`.
+2. Decompile one type. On macOS with Homebrew and Steam:
+
+   ```sh
+   export DOTNET_ROOT=/opt/homebrew/opt/dotnet@10/libexec
+   game="$HOME/Library/Application Support/Steam/steamapps/common/RimWorld/RimWorld.app"
+   ~/.dotnet/tools/ilspycmd -t RimWorld.JobDriver_SelfShutdown "$game/Contents/MacOS/Assembly-CSharp.dll"
+   ```
+
+The game's XML files, such as its think trees, are in the `Data` folder next to `Mods`.
+
+What has been learnt from them is written in [Docs/game-internals.md](Docs/game-internals.md).
 
 ## Changelog
 
 [CHANGELOG.md](CHANGELOG.md) tells players what changes in each version, in simple words. Use one section per version, `## 1.2.3`, the newest first. It is also the version's release notes on GitHub.
 
+Only write what players can notice: leave out documentation, tests, refactoring, the build and the test tools.
+
 ## Release
 
 GitHub Actions builds a release when a version tag is pushed.
 
-1. Run the manual tests.
-2. Check that `CHANGELOG.md` has a section for the new version.
+1. Run the [manual tests](Docs/manual-tests.md), and write their results in [Docs/test-results.md](Docs/test-results.md).
+2. Check that `CHANGELOG.md` has a section for the new version, that the description in `About/About.xml` matches `README.md`, and that what `README.md` says about releases and tests is still true.
 3. Set `modVersion` in `About/About.xml`, and commit it.
 4. Tag that commit with the same version, and push it with the branch:
 
